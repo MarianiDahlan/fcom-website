@@ -142,7 +142,11 @@
   .stat-line:first-of-type{border-top:none;padding-top:0;}
   .stat-line .ic{width:34px;height:34px;flex:none;border-radius:8px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;}
   .stat-line .ic svg{width:17px;height:17px;color:var(--white);}
-  .stat-line .num{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.5rem;}
+  .stat-line .num{font-family:'Archivo',sans-serif;font-weight:800;font-size:2.6rem;line-height:1;letter-spacing:-0.5px;background:linear-gradient(90deg,#fff 40%,#FFB3B8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff;}
+  .stat-line{align-items:center;}
+  .stat-line .ic{width:44px;height:44px;}
+  .stat-line .ic svg{width:21px;height:21px;}
+  .stat-line .lbl{margin-top:6px;}
   .stat-line .lbl{font-size:0.82rem;color:#C7CBE0;margin-top:2px;}
 
   @media (max-width:900px){
@@ -1416,6 +1420,47 @@
   chatSuggest.querySelectorAll('.chat-chip').forEach(chip => {
     chip.addEventListener('click', () => sendMessage(chip.textContent));
   });
+</script>
+
+<script>
+/* Count-up animation for "By the Numbers" */
+(function(){
+  var els=document.querySelectorAll('.stat-line .num');
+  if(!els.length) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function parse(el){
+    var m=el.textContent.trim().match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
+    if(!m) return null;
+    var raw=m[2], dec=(raw.split('.')[1]||'').length;
+    return {pre:m[1],val:parseFloat(raw.replace(/,/g,'')),dec:dec,comma:raw.indexOf(',')>-1,suf:m[3]};
+  }
+  function fmt(d,v){
+    var s=v.toFixed(d.dec);
+    if(d.comma){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.');}
+    return d.pre+s+d.suf;
+  }
+  function run(el,d){
+    var dur=1800,start=null;
+    function step(t){
+      if(start===null) start=t;
+      var p=Math.min((t-start)/dur,1), e=1-Math.pow(1-p,3);
+      el.textContent=fmt(d,d.val*e);
+      if(p<1) requestAnimationFrame(step); else el.textContent=d.orig;
+    }
+    requestAnimationFrame(step);
+  }
+  els.forEach(function(el){
+    var d=parse(el); if(!d) return;
+    d.orig=el.textContent.trim();
+    el.style.fontVariantNumeric='tabular-nums';
+    if(reduce||!('IntersectionObserver' in window)) return;
+    el.textContent=fmt(d,0);
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(x){ if(x.isIntersecting){ io.disconnect(); run(el,d); } });
+    },{threshold:0.4});
+    io.observe(el);
+  });
+})();
 </script>
 
 </body>
