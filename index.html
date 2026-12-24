@@ -1884,6 +1884,7 @@
   var WORLD_VIDEOS = [
     { country:"Hong Kong", flag:"🇭🇰", name:"", uni:"", type:"youtube", url:"Bu_t4RdhanE" },
     { country:"Indonesia", flag:"🇮🇩", name:"", uni:"", type:"youtube", url:"RlzscxuiVZs" },
+    { country:"New Zealand", flag:"🇳🇿", name:"UPTM x University of Otago 2026", uni:"University of Otago", type:"youtube", url:"XT4z-3oIktw" },
     { country:"Russia", flag:"🇷🇺", name:"", uni:"", type:"youtube", url:"zufvBobWaWc" },
     { country:"South Korea", flag:"🇰🇷", name:"Seoul International Invention Fair 2026", uni:"", type:"youtube", url:"09GVJIUi8tc" },
     { country:"Singapore", flag:"🇸🇬", name:"", uni:"", items:[
@@ -1928,8 +1929,9 @@
   }
   if(!WORLD_VIDEOS.length){grid.innerHTML='<p class="world-empty">Videos coming soon.</p>';}
   WORLD_VIDEOS.forEach(function(v){
-    var b=document.createElement('button'); b.className='world-card'; b.type='button';
-    b.innerHTML='<div class="flag">'+v.flag+'</div><h4>'+esc(v.country)+'</h4><span class="play">&#9654; Watch video</span>';
+    var ready=!!(v.url||(v.items&&v.items.length)); /* url kosong = "Coming soon" */
+    var b=document.createElement('button'); b.className='world-card'; b.type='button'; b.disabled=!ready; if(!ready){b.style.opacity='.6';b.style.cursor='default';}
+    b.innerHTML='<div class="flag">'+v.flag+'</div><h4>'+esc(v.country)+'</h4><span class="play">'+(ready?'&#9654; Watch video':'Coming soon')+'</span>';
     b.addEventListener('click',function(){play(v);});
     grid.appendChild(b);
   });
