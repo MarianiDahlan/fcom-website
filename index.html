@@ -408,8 +408,17 @@
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
   .hero-video{margin-top:18px;border-radius:14px;overflow:hidden;box-shadow:0 22px 50px -24px rgba(11,26,69,.45);background:#F6F1E3;aspect-ratio:2/1;}
   .hero-video video{display:block;width:100%;height:100%;object-fit:cover;}
-  .hero-video.hero-video-full{width:100%;margin-top:-64px;border-radius:0;box-shadow:none;aspect-ratio:16/9;background:#0B1A45;overflow:hidden;}
+  .hero-video.hero-video-full{width:100%;margin-top:-64px;border-radius:0;box-shadow:none;aspect-ratio:12/5;background:#0B1A45;overflow:hidden;position:relative;}
   .hero-video.hero-video-full video{display:block;width:100%;height:100%;object-fit:cover;}
+  /* Komputer: video ikut baki tinggi skrin di bawah menu (122px), jadi nampak penuh tanpa scroll */
+  @media (min-width:900px){.hero-video.hero-video-full{aspect-ratio:auto;height:calc(100vh - 122px);height:calc(100svh - 122px);min-height:34vw;max-height:42.5vw;}}
+  .hero-sound{position:absolute;right:24px;top:20px;z-index:3;display:inline-flex;align-items:center;gap:9px;padding:11px 18px 11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(11,20,60,.42);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);color:#fff;font:700 .9rem/1 inherit;font-family:inherit;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 24px rgba(5,10,35,.35);transition:background .2s,transform .2s;}
+  .hero-sound:hover{background:rgba(11,20,60,.66);transform:translateY(-2px);}
+  .hero-sound:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+  .hero-sound svg{width:20px;height:20px;flex:none;}
+  .hero-sound .on,.hero-sound.is-on .off{display:none;}
+  .hero-sound.is-on .on{display:block;}
+  @media (max-width:600px){.hero-sound{right:8px;top:8px;padding:7px 11px 7px 9px;font-size:.7rem;gap:5px;}.hero-sound svg{width:16px;height:16px;}}
   .hero-actions-center{justify-content:center;margin-top:26px;}
   .btn-small{padding:7px 14px;font-size:0.8rem;border-radius:3px;gap:6px;margin-top:14px;}
   .btn-small{background:var(--ink);border-color:var(--ink);color:#fff;}
@@ -466,9 +475,14 @@
 <section class="hero" style="padding-bottom:0;">
     <h1 class="sr-only">Innovate. Create. Transform. &mdash; Faculty of Computing &amp; Multimedia</h1>
     <div class="hero-video hero-video-full">
-      <video autoplay muted loop playsinline preload="auto" poster="images/hero-uptm-roots-to-future-poster.jpg">
-        <source src="images/hero-uptm-roots-to-future.mp4" type="video/mp4">
+      <video autoplay muted loop playsinline preload="auto" poster="images/hero-fcom-vlog-poster.jpg">
+        <source src="images/hero-fcom-vlog.mp4" type="video/mp4">
       </video>
+      <button type="button" class="hero-sound" id="heroSound" aria-pressed="false">
+        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
+        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg>
+        <span>Sound on</span>
+      </button>
     </div>
 
     <div class="wrap">
@@ -1985,5 +1999,25 @@
 })();
 </script>
 
+<script>
+/* Butang bunyi video hero: klik untuk hidupkan (video mula semula), senyap sendiri bila video tak kelihatan */
+(function(){
+  var b=document.getElementById('heroSound'); if(!b) return;
+  var box=b.parentNode, v=box.querySelector('video'), label=b.querySelector('span'), want=false;
+  function paint(){b.classList.toggle('is-on',want);b.setAttribute('aria-pressed',want?'true':'false');label.textContent=want?'Sound off':'Sound on';}
+  function off(){want=false;v.muted=true;paint();}
+  b.addEventListener('click',function(){
+    if(want){off();return;}
+    want=true;v.muted=false;v.volume=1;try{v.currentTime=0;}catch(e){}
+    paint();
+    var p=v.play(); if(p&&p.catch) p.catch(function(){off();v.play();});
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){en.forEach(function(x){if(want) v.muted=!x.isIntersecting;});},{threshold:0.15}).observe(box);
+  }
+  document.addEventListener('visibilitychange',function(){if(want) v.muted=document.hidden;});
+  var w=document.getElementById('worldTab'); if(w) w.addEventListener('click',off);
+})();
+</script>
 </body>
 </html>
