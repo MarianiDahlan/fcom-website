@@ -171,6 +171,53 @@
   .why-cta{background:var(--red);color:var(--white);padding:13px 24px;border-radius:3px;font-weight:600;font-size:0.92rem;display:inline-flex;align-items:center;gap:8px;}
   .why-cta:hover{background:var(--red-deep);}
   .why-hero{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(5,10,35,0.45);max-width:none;margin:0;background:var(--ink-2);}
+  /* ===== ACHIEVEMENTS BY YEAR: butang 2026 | 2025. Tahun baru: tambah satu butang .ach-tab dan satu .ach-panel ===== */
+  .ach{background:#F3F5FB;color:var(--ink);text-align:left;}
+  .ach-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#101D46;padding:16px 4%;}
+  .ach-bar strong{font-family:'Archivo',sans-serif;font-size:1.15rem;color:#fff;}
+  .ach-tabs{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px;}
+  .ach-tab{border:0;background:none;color:#DDE2F5;font:inherit;font-weight:700;font-size:.95rem;line-height:1;padding:11px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;}
+  .ach-tab:hover{color:#fff;background:rgba(255,255,255,.12);}
+  .ach-tab[aria-selected="true"]{background:#fff;color:var(--ink);}
+  .ach-tab:focus-visible{outline:3px solid #fff;outline-offset:2px;}
+  .ach-panel[hidden]{display:none;}
+  .ach-2026{padding:34px 4% 40px;}
+  .ach .ach-title{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(1.5rem,2.9vw,2.3rem);line-height:1.15;color:var(--ink);margin:0 0 6px;}
+  .ach p{margin:0;color:var(--slate);font-size:1rem;line-height:1.45;text-align:left;}
+  .ach-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:24px;}
+  .ach-card{display:flex;flex-direction:column;background:#fff;border:1px solid #E3E7F2;border-radius:16px;padding:24px;min-width:0;}
+  .ach-card h3{font-family:'Archivo',sans-serif;font-size:1.08rem;font-weight:700;color:var(--ink);margin:0 0 14px;}
+  .ach-4{grid-column:span 4;}.ach-6{grid-column:span 6;}
+  .ach-num{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(2.1rem,3.7vw,3.1rem);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .ach-num small{font-size:.5em;font-weight:600;margin-right:.3em;}
+  .ach-cap{display:block;margin-top:8px;color:var(--slate);font-size:.98rem;}
+  .ach-split{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .ach-split>div+div{border-left:1px solid #DDE2EF;padding-left:20px;}
+  .ach-mid{margin:auto 0;}
+  .ach-list{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid #DDE2EF;}
+  .ach-list li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:.98rem;color:var(--slate);}
+  .ach-list b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .ach-dark{background:#101D46;border-color:#101D46;}
+  .ach-dark h3,.ach-dark .ach-num,.ach-dark .ach-list b{color:#fff;}
+  .ach-dark .ach-cap,.ach-dark .ach-list li{color:#CDD5F0;}
+  .ach-dark .ach-list{border-color:rgba(255,255,255,.2);}
+  .ach-pub{display:flex;align-items:center;gap:34px;}
+  .ach-donut{flex:0 0 230px;width:230px;height:230px;}
+  .ach-donut text{font-family:'Archivo',sans-serif;fill:#0B1A45;}
+  .ach-key{flex:1;list-style:none;margin:0;padding:0;}
+  .ach-key li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:1rem;color:var(--ink);}
+  .ach-key li+li{border-top:1px solid #E9ECF5;}
+  .ach-key i{width:13px;height:13px;border-radius:4px;flex:none;}
+  .ach-key b{margin-left:auto;font-size:1.15rem;font-variant-numeric:tabular-nums;}
+  .ach-tot{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;}
+  .ach-row{display:grid;grid-template-columns:112px 1fr 30px;align-items:center;gap:14px;padding:10px 0;font-size:1rem;color:var(--ink);}
+  .ach-row span:nth-child(2){height:12px;border-radius:6px;background:#EDF0F7;overflow:hidden;}
+  .ach-row i{display:block;height:100%;border-radius:6px;}
+  .ach-row b{text-align:right;font-size:1.15rem;font-variant-numeric:tabular-nums;}
+  .ach-2025{aspect-ratio:1400/1014;overflow:hidden;}
+  .ach-2025 img{display:block;width:100%;height:100%;object-fit:cover;object-position:bottom;}
+  @media (max-width:980px){.ach-4,.ach-6{grid-column:span 12;}}
+  @media (max-width:600px){.ach-bar{padding:12px 16px;}.ach-bar strong{font-size:1rem;}.ach-tab{padding:11px 15px;}.ach-2026{padding:24px 16px 28px;}.ach-grid{gap:14px;}.ach-card{padding:20px 18px;}.ach-pub{flex-direction:column;gap:14px;}.ach-key{width:100%;}.ach-row{grid-template-columns:96px 1fr 26px;gap:10px;}}
   .why-hero-img{width:100%;display:block;}
   .why-hero-text{text-align:center;padding:26px 24px 22px;display:flex;flex-direction:column;align-items:center;}
   .why-hero-text .why-eyebrow{font-size:0.72rem;margin-bottom:6px;}
@@ -329,7 +376,30 @@
           <p>At FCOM, we combine technology and creativity to empower students, drive research, and create solutions that make a difference.</p>
           <a href="research-books.html" class="why-cta">Discover More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <img class="why-hero-img" src="images/achievements-dashboard-2025.jpg?v=3" alt="FCOM 2025 Achievements Dashboard">
+        <div class="ach" id="achievements">
+          <div class="ach-bar">
+            <strong id="achLabel">Achievements</strong>
+            <div class="ach-tabs" role="tablist" aria-label="Achievements by year">
+              <button type="button" class="ach-tab" role="tab" id="achTab2026" aria-controls="ach2026" aria-selected="true">2026</button>
+              <button type="button" class="ach-tab" role="tab" id="achTab2025" aria-controls="ach2025" aria-selected="false" tabindex="-1">2025</button>
+            </div>
+          </div>
+          <div class="ach-panel ach-2026" role="tabpanel" id="ach2026" aria-labelledby="achTab2026">
+            <h3 class="ach-title">2026 achievements at a glance</h3>
+            <p>Faculty achievements and research highlights</p>
+            <div class="ach-grid">
+              <div class="ach-card ach-4 ach-dark"><h3>Research grants</h3><span class="ach-num"><small>RM</small>282,238</span><span class="ach-cap">Total grants</span>
+                <ul class="ach-list"><li>Internal grant<b>RM 277,238</b></li><li>Matching grant<b>RM 5,000</b></li></ul></div>
+              <div class="ach-card ach-4"><h3>Project consultation</h3><div class="ach-mid"><span class="ach-num"><small>RM</small>123,000</span><span class="ach-cap">Consultation value</span></div></div>
+              <div class="ach-card ach-4"><h3>Intellectual property</h3><div class="ach-split ach-mid"><div><span class="ach-num">29</span><span class="ach-cap">Copyrights</span></div><div><span class="ach-num">3</span><span class="ach-cap">Patents</span></div></div></div>
+              <div class="ach-card ach-6"><h3>Publications</h3><div class="ach-pub ach-mid"><svg class="ach-donut" viewBox="0 0 190 190" role="img" aria-label="39 publications: 30 papers, 7 books or eBooks, 2 FYP e-proceedings"><circle cx="95" cy="95" r="70" fill="none" stroke="#1F3C88" stroke-width="28" stroke-dasharray="335.83 104.00" stroke-dashoffset="0.00" transform="rotate(-90 95 95)"/><circle cx="95" cy="95" r="70" fill="none" stroke="#E63B55" stroke-width="28" stroke-dasharray="76.44 363.38" stroke-dashoffset="-338.33" transform="rotate(-90 95 95)"/><circle cx="95" cy="95" r="70" fill="none" stroke="#7E99EA" stroke-width="28" stroke-dasharray="20.06 419.77" stroke-dashoffset="-417.27" transform="rotate(-90 95 95)"/><text x="95" y="101" text-anchor="middle" font-size="42" font-weight="800">39</text><text x="95" y="121" text-anchor="middle" font-size="14">in total</text></svg><ul class="ach-key"><li><i style="background:#1F3C88"></i>Papers<b>30</b></li><li><i style="background:#E63B55"></i>Books / eBooks<b>7</b></li><li><i style="background:#7E99EA"></i>FYP E-Proceedings<b>2</b></li></ul></div></div>
+              <div class="ach-card ach-6"><h3>Innovation awards</h3><div class="ach-tot"><span class="ach-num">35</span><span class="ach-cap">Awards in total</span></div><div class="ach-row"><span>Gold</span><span><i style="width:83.3%;background:#DBA32E"></i></span><b>10</b></div><div class="ach-row"><span>Silver</span><span><i style="width:100.0%;background:#8799B8"></i></span><b>12</b></div><div class="ach-row"><span>Bronze</span><span><i style="width:66.7%;background:#B9744F"></i></span><b>8</b></div><div class="ach-row"><span>Special Award</span><span><i style="width:41.7%;background:#7B3FA8"></i></span><b>5</b></div></div>
+            </div>
+          </div>
+          <div class="ach-panel ach-2025" role="tabpanel" id="ach2025" aria-labelledby="achTab2025" hidden>
+            <img src="images/achievements-dashboard-2025.jpg?v=3" alt="FCOM 2025 Achievements Dashboard" loading="lazy">
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1107,5 +1177,16 @@
   });
 </script>
 
+<script>
+/* ACHIEVEMENTS: tukar tahun */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.ach-tab'));
+  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t);});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus();});
+  });
+})();
+</script>
 </body>
 </html>
